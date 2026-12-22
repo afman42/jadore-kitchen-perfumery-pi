@@ -10,9 +10,13 @@ Patch test: one spray on inner elbow, wait 24 hours; do not use if it burns, itc
 
 
 def write_entry():
+    if not 1 <= len(ENTRY_TEXT) <= 1000:
+        raise ValueError(f"entry text length {len(ENTRY_TEXT)} outside 1..1000")
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(ENTRY_TEXT, encoding="utf-8")
+    target = output_dir / "entry.txt"
+    target.write_text(ENTRY_TEXT, encoding="utf-8")
+    os.chmod(target, 0o644)
 
 
 if __name__ == "__main__":
